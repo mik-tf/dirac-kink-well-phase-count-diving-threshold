@@ -1,0 +1,30 @@
+{
+  "title": "Parity-Classified Phase-Lift Bound-State Count and Certified Supercritical Diving Threshold for the 1D Dirac Kink-Well System",
+  "version": "1.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mik-tf/dirac-kink-well-phase-count-diving-threshold",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ],
+  "description": "We establish a parity-classified phase-lift bound-state count, a universal analytic enclosure for the supercritical diving threshold of the Jackiw-Rebbi zero mode, and a computer-assisted rational certificate for the one-dimensional massive Dirac operator with a hyperbolic-tangent mass kink and an independent squared-hyperbolic-secant electrostatic well. Mapping the half-line to u in [0, 1] and factoring the endpoint Frobenius exponent produces a continuous lifted phase T(E, v) strictly increasing in both energy and well strength, placing discrete gap eigenvalues in exact bijection with parity lattice points pi/4 + j pi/2 strictly inside (T(-m, v), T(m, v)). The Jackiw-Rebbi zero mode (j = 1) dives into the lower continuum at the unique threshold solving T(-m, v_crit(m)) = 3 pi/4, obeying pi/4 + m log 2 <= v_crit(m) <= pi/4 + m for every m > 0. At m = 1, a degree-55 rational Taylor recurrence with geometric majorant r = 2/3, formalized in Lean 4 and cross-checked in zero-libm C99 interval arithmetic, certifies 164985/100000 < v_crit(1) < 164986/100000.",
+  "creators": [
+    {
+      "name": "Perreault, Michaël",
+      "orcid": "https://orcid.org/0009-0003-0017-7658",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "dirac operator",
+    "jackiw-rebbi zero mode",
+    "supercritical diving",
+    "phase lift",
+    "parity lattice"
+  ],
+  "language": "eng"
+}

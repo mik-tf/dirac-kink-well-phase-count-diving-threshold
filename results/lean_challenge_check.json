@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "challenge": "lean/Challenge.lean",
+  "sha256": "7429ccd13aca46707e64e2497b139535ea0f056178a998fb2cf8a64ba3b90567",
+  "lines": 64,
+  "theorems": [
+    "DiracKinkWell.majorant_step",
+    "DiracKinkWell.majorant_all",
+    "DiracKinkWell.tail_geom",
+    "DiracKinkWell.left_pos_right_neg",
+    "DiracKinkWell.certified_series_signs",
+    "DiracKinkWell.unique_bracket"
+  ],
+  "modules": [
+    "DiracKinkWell"
+  ],
+  "axioms": {
+    "DiracKinkWell.majorant_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiracKinkWell.majorant_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiracKinkWell.tail_geom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiracKinkWell.left_pos_right_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiracKinkWell.certified_series_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DiracKinkWell.unique_bracket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "errors": []
+}

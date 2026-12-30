@@ -1,0 +1,13 @@
+⚠ [18250/18254] Built DiracKinkWell.Basic (28s)
+warning: DiracKinkWell/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [18251/18254] Ran DiracKinkWell.Basic:irArts
+warning: DiracKinkWell/Basic.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [18252/18254] Built DiracKinkWell (7.0s)
+Build completed successfully (18254 jobs).
+'DiracKinkWell.majorant_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiracKinkWell.majorant_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiracKinkWell.tail_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiracKinkWell.left_pos_right_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiracKinkWell.certified_series_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiracKinkWell.unique_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker_exit=0

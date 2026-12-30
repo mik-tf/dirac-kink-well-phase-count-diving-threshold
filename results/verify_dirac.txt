@@ -1,0 +1,35 @@
+=== SYMPY IDENTITIES ===
+  jacobian_residual: residual=0
+  theta_ode_residual: residual=0
+  alpha_ode_residual: residual=0
+  recurrence_extraction_deg8_residual: residual=0
+  edge_resonances_v0_m1_residual: residual=0
+  jackiw_rebbi_residual: residual=0
+  subsolution_identity_residual: residual=0
+  parity_and_chiral_residuals: residual=0
+=== EXACT RATIONAL CERTIFICATE (m=1, deg=55, r=2/3) ===
+  vL = 32997/20000: S_55 = +1.918425120531e-06, S_inf >= +1.916772889635e-06 > 0
+  vR = 82493/50000: S_55 = -1.600167093446e-05, S_inf <= -1.600001870357e-05 < 0
+  tail <= 8*(2/3)^55 = 1.652231e-09 < 2e-9, max_maj_ratio = 0.862395
+  B1 regression at v=2: |f_1(2)| = 3/2 > 4/3 (counterexample confirmed)
+=== MPMATH DPS=50 CROSS-CHECK ===
+  mpmath_S90_vL: 1.9184251205309352597e-6
+  mpmath_S90_vR: -0.000016001670934462228919
+  mpmath_ode_vL: 1.9184251205309352602e-6
+  mpmath_ode_vR: -0.000016001670934462228919
+  diff_vL: 4.42144e-25
+  diff_vR: 4.42388e-25
+=== V_CRIT(m) ANALYTIC ENCLOSURE, RK4 & 40-DIGIT SERIES ===
+  m=0.25: lb=0.958685 <= v_crit=0.9940040638589666 <= ub=1.035398 (rk4_ok)
+  m=0.50: lb=1.131972 <= v_crit=1.207734379390792 <= ub=1.285398 (rk4_ok)
+  m=1.00: lb=1.478545 <= v_crit=1.649851070546825 <= ub=1.785398 (rk4_ok)
+  m=1.50: lb=1.825119 <= v_crit=2.109032514859554 <= ub=2.285398 (rk4_ok)
+  m=2.50: lb=2.518266 <= v_crit=3.062821200402573 <= ub=3.285398 (rk4_ok)
+=== PARITY LATTICE VS BOX GALERKIN DIAGONALIZATION (m=1, L=36, N=260 vs 300) ===
+  v=0.00: T(-1)=0.25000pi, T(1)=1.25000pi, j=[1], par=[-1], pexp=[-1.0], evals=[-0.0]
+  v=0.50: T(-1)=0.43784pi, T(1)=1.48339pi, j=[1, 2], par=[-1, 1], pexp=[-1.0, 1.0], evals=[-0.332054, 0.878313]
+  v=1.00: T(-1)=0.58713pi, T(1)=1.72582pi, j=[1, 2], par=[-1, 1], pexp=[-1.0, 1.0], evals=[-0.655091, 0.651728]
+  v=1.50: T(-1)=0.71435pi, T(1)=1.93721pi, j=[1, 2, 3], par=[-1, 1, -1], pexp=[-1.0, 1.0, -1.0], evals=[-0.945529, 0.382749, 0.949377]
+  v=1.70: T(-1)=0.76176pi, T(1)=2.01343pi, j=[2, 3], par=[1, -1], pexp=[1.0, -1.0], evals=[0.26801, 0.902082]
+  v=2.50: T(-1)=0.94343pi, T(1)=2.29925pi, j=[2, 3, 4], par=[1, -1, 1], pexp=[1.0, -1.0, 0.997464], evals=[-0.215127, 0.622009, 0.995416]
+ALL PYTHON CHECKS PASSED

@@ -1,0 +1,30 @@
+# Boundary-Hypothesis Adversarial Scan (MT-425)
+
+Paper: Parity-Classified Phase-Lift Bound-State Count and Certified Supercritical Diving Threshold for the 1D Dirac Kink-Well System
+Date: 2026-12-30
+Status: PASS
+
+## Theorem & Lemma Boundary Checks
+
+1. **Endpoint coordinate singularity ($u \to 0^+$ and $u \to 1^-$):**
+   - At $u = 0$, the original system (2) has Frobenius exponents $+s$ and $-s$ ($s = \frac{1}{2}\sqrt{m^2 - E^2} \ge 0$). Factoring $u^s$ yields $Y(u; E, v)$ with Frobenius exponents $0$ and $-2s$, reducing to a double exponent $0$ with nonzero nilpotent residue $R_0(\pm m)$ at $E = \pm m$.
+   - For $n \ge 1$, $((n+s)I - R_0(E))$ has determinant $n(n+2s) \ge n^2 \ge 1$, yielding uniform geometric bounds on $|u| < 2$ and continuous joint limits up to $E = \pm m$. Neither $Y(u; \pm m, v)$ nor any linear combination with the logarithmic companion belongs to $L^2(\mathbb{R})$.
+   - Result: Verified analytically and cross-checked against `mpmath` (`dps=50`) and degree-90 Taylor series (`diff <= 4.43e-25` at $m=1, E=-1$).
+
+2. **Threshold resonances at integer $m = 1, v = 0$:**
+   - At $m = 1, v = 0$, the exact threshold solutions $(u/2, 1 - u/2)$ at $E = -1$ and $(u/2 - 1, -u/2)$ at $E = +1$ are bounded on $\mathbb{R}$ and satisfy $T(-1, 0) = \pi/4 = \Theta_0$ and $T(1, 0) = 5\pi/4 = \Theta_2$, lying ON the parity lattice rather than strictly inside $(T(-1, 0), T(1, 0)) = (\pi/4, 5\pi/4)$.
+   - Because Theorem 1.1 counts lattice points STRICTLY inside $(T(-m, v), T(m, v))$, both non-$L^2$ half-bound states are excluded ($N_{\mathrm{bound}}(0) = 1$, matching Charmchi-Gousheh $2\lceil m\rceil - 1 = 1$).
+   - Result: Theorem 1.1 strict-interior hypothesis is tight and necessary.
+
+3. **Massless limit ($m \to 0^+$) and finite-$m$ range:**
+   - For $m > 0$, $\pi/4 + m\log 2 \le v_{\mathrm{crit}}(m) \le \pi/4 + m$, so as $m \to 0^+$, $v_{\mathrm{crit}}(m) \to \pi/4 \approx 0.785398$. At $m = 0$ the spectral gap collapses and the zero-energy equation is a constant-norm rotation whose half-line area threshold $\int_0^\infty V_0\,\mathrm{sech}^2(x/L)\,dx = v = \pi/4$ agrees with Hartmann-Portnoi (2017, Eq. (27)).
+   - Tested numerically across $m \in \{0.25, 0.5, 1.0, 1.5, 2.5\}$: strict enclosure holds at every point (`v_crit(0.25) = 0.99400406`, `v_crit(2.5) = 3.06282120`).
+
+4. **Winding-number non-ambiguity and initial slope at $E = -m$:**
+   - At $E = -m$, $\alpha(u; v) = \theta(u; -m, v) - \pi/2$ has exact Taylor expansion $\alpha(u) = (v - m/2)u - \frac{1}{2}(m/4 + m(v-m/2)^2)u^2 + O(u^3)$. For $v \in [164985/100000, 164986/100000]$ at $m = 1$, $\alpha'(0) = v - 1/2 > 0$, at any zero of $\alpha$ we have $\alpha' = v - 1/(2-u) \ge v - 1 > 0$, and $\alpha'(u) \le v$, so $0 < \alpha(u) \le v u \le v_R < \pi$ on $(0, 1]$.
+   - Therefore $f(1) + g(1) = r(1)(\cos\alpha(1) - \sin\alpha(1))$ changes sign exclusively at $\alpha(1) = \pi/4$ ($T(-1, v) = 3\pi/4$).
+
+5. **Quantifier tightness, sabotage, and Lean challenge boundary:**
+   - Theorem 1.3 quantifier regression verified in `code/verify_dirac.py`: $v = 2$ violates the $n = 1$ majorant (`|f_1(2)| = 3/2 > 4/3`), whereas $v_L, v_R$ satisfy the majorant for all $n \ge 0$.
+   - C99 certifier (`code/dirac_cert.c`) rejects 4/4 sabotage mutants and passes `-O0 == -O2 == UBSan` on GCC 15.2.0 and GCC 13.3.0 (`FMA=0`, `libm_linked=0`).
+   - `lean/DiracKinkWell/Basic.lean` proves the rational majorant, tail, partial-sum signs, and abstract `StrictAntiOn` bracket interface with `0 sorry` and standard axioms only (`leanchecker_exit=0`), matched by `lean-challenge-check` against the standalone `lean/Challenge.lean` statement template.

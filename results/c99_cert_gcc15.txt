@@ -1,0 +1,19 @@
+compiler=gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+cflags=-std=c99 -Wall -Wextra -Werror -ffp-contract=off -mno-fma -fno-builtin
+libm_linked=0
+FMA=0
+-O0 == -O2 == UBSan (cert sha256=292531864890d6a22a57e5d8575a6ff9365a3b5ad5550b25d01dff249d10bb23)
+-O0 == -O2 == UBSan (sabotage sha256=fd7189f4b88709d0d0771d62dc66d8c404861da6c1969f8189d70f219c772f88)
+vL_S55_lo=0x1.017c95ad2aa79p-19 (1.918425104626e-06) vL_Sinf_lo=0x1.0143d07ff1911p-19 (1.916772873731e-06)
+vR_S55_hi=-0x1.0c76a73d03938p-16 (-1.600167091814e-05) vR_Sinf_hi=-0x1.0c6f8e975c70ap-16 (-1.600001868724e-05)
+tail_bound_hi=0x1.c62969c8b36d5p-30 (1.652230895654e-09) max_maj_ratio_hi=0x1.b98bd66277c55p-1 (0.862395)
+analytic_lb_hi=0x1.7a81f299f3385p+0 (1.478545344) analytic_ub_lo=0x1.c90fdaa22168bp+0 (1.785398163)
+convex_cells=1023 min_d2_lo=0x1.f0198292b1e7dp-10 interior_cells=992 max_sin_defect_hi=-0x1.242a9db214757p-8 max_subsol_hi=0x1.ffedf0ab3eb2fp-1
+BASELINE CERT: PASS
+mutant_1_vL_past_vcrit: rejected=1 (sL_lo=-0x1.17dc4c95643d5p-12)
+mutant_2_vR_below_vcrit: rejected=1 (sR_hi=0x1.49ce8abcb761ap-11)
+mutant_3_trunc_deg10: rejected=1 (tail_hi=0x1.1c1fa5f678894p-3)
+mutant_4_bad_z0: rejected=1 (sL_lo=-0x1.f537ff7b8a1cfp-3)
+mutant_5_ordered_above: rejected=1 (sL_lo=-0x1.0c7dbfebebe11p-16)
+mutant_6_ordered_below: rejected=1 (sR_hi=0x1.01b55b231079dp-19)
+SELFTEST: PASS (6/6 sabotage mutants rejected)
