@@ -2,7 +2,9 @@
 
 Michaël Perreault, ORCID [0009-0003-0017-7658](https://orcid.org/0009-0003-0017-7658), Independent researcher.
 
-Version 1.0, 2026-12-30. (DOI to be added)
+Version 1.0.1, 2026-12-31. (DOI: [10.5281/zenodo.25822527](https://doi.org/10.5281/zenodo.25822527))
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25822527.svg)](https://doi.org/10.5281/zenodo.25822527)
 
 Consider the one-dimensional massive Dirac operator $H = -i\sigma_y \partial_x + m_0 \tanh(x/L)\sigma_z - V_0\,\mathrm{sech}^2(x/L) I$ with rescaled kink mass $m = m_0 L > 0$, electrostatic well coupling $v = V_0 L \ge 0$, and energy $E \in [-m, m]$. Under the regularized half-line coordinate $u = 1 - \tanh(x/L) \in [0, 1]$, we construct the continuous lifted phase $T(E, v)$ of the right-decaying spinor at $x = 0$, prove an exact parity-classified bound-state count, establish a universal analytic enclosure for the diving threshold of the Jackiw-Rebbi zero mode, and certify a tight rational bracket at $m = 1$ in Lean 4 and zero-libm C99 interval arithmetic.
 
@@ -39,7 +41,7 @@ The Lean 4 project (`lean/DiracKinkWell/Basic.lean`) builds with zero `sorry` an
 
 ## Cite as
 
-Michaël Perreault, *Parity-Classified Phase-Lift Bound-State Count and Certified Supercritical Diving Threshold for the 1D Dirac Kink-Well System*, research paper, version 1.0, 2026. See `CITATION.cff`.
+Michaël Perreault, *Parity-Classified Phase-Lift Bound-State Count and Certified Supercritical Diving Threshold for the 1D Dirac Kink-Well System*, research paper, version 1.0.1, 2026. See `CITATION.cff`.
 
 ## Licenses
 

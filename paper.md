@@ -2,7 +2,7 @@
 title: "Parity-Classified Phase-Lift Bound-State Count and Certified Supercritical Diving Threshold for the 1D Dirac Kink-Well System"
 author: "Michaël Perreault"
 description: "We establish a parity-classified phase-lift bound-state count, a universal analytic enclosure for the supercritical diving threshold of the Jackiw-Rebbi zero mode, and a certified rational bracket at unit rescaled mass for the 1D Dirac operator with a hyperbolic-tangent mass kink and an independent sech-squared electrostatic well."
-date: "2026-12-30"
+date: "2026-12-31"
 format: "article"
 toc: false
 mainfont: "Latin Modern Roman"
@@ -34,7 +34,7 @@ Michaël Perreault, ORCID 0009-0003-0017-7658, Independent researcher.
 
 **MSC 2020.** 34L40 (primary); 34B24, 81Q10, 65G20 (secondary).
 
-*Version 1.0, 2026-12-30. Preprint. CC BY 4.0.*
+*Version 1.0.1, 2026-12-31. DOI: [10.5281/zenodo.25822527](https://doi.org/10.5281/zenodo.25822527). Preprint. CC BY 4.0.*
 
 ```{=latex}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -362,7 +362,7 @@ Three scope boundaries apply to these results. First, the operator is one-dimens
 
 # Code and data {#sec.code}
 
-The code and data are archived at https://github.com/mik-tf/dirac-kink-well-phase-count-diving-threshold; the archived DOI is added in version 1.0.1.
+The code and data are archived at https://github.com/mik-tf/dirac-kink-well-phase-count-diving-threshold (DOI: 10.5281/zenodo.25822527).
 
 The Lean 4 proof module (`lean/DiracKinkWell/Basic.lean`) and standalone statement-audit template (`lean/Challenge.lean`), the zero-libm C99 interval certifier (`code/dirac_cert.c`, `code/verify_c99.sh`), the pure-Python SymPy/`mpmath`/NumPy verification script (`code/verify_dirac.py`), the figure script (`code/make_figures.py`), and all archived outputs (`results/`) are included with SHA-256 digests in `results/SHA256SUMS`.
 
